@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'histoire de la Formule 1 en données (1950-2024)</title>
+<meta name="description" content="Un blog de data visualisation racontant 74 ans d'histoire de la Formule 1 à travers les pilotes, les écuries, les circuits et les statistiques de course.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header class="hero">
+  <svg class="track-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <path class="route" d="M -50,420 C 150,120 350,620 550,320 S 900,80 1250,420" />
+    <circle class="pace-car" r="6"></circle>
+  </svg>
+  <div class="eyebrow-years">1950 — 2024</div>
+  <div class="kicker">Data storytelling &middot; Formule 1</div>
+  <h1>74 ans de Formule 1, racontés par les données</h1>
+  <p class="lede">
+    Des 7 courses de 1950 aux 24 Grands Prix de 2024 : une exploration visuelle de l'histoire
+    du championnat du monde, de ses pilotes, de ses écuries et de ses circuits.
+  </p>
+  <p class="scroll-hint">Faites défiler pour commencer<span class="chevron"><br>&darr;</span></p>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-title">Sommaire</div>
+    <ol>
+      <li><a href="#origines"><span class="n">01</span> Naissance du championnat</a></li>
+      <li><a href="#geographie"><span class="n">02</span> Géographie des circuits</a></li>
+      <li><a href="#pilotes"><span class="n">03</span> Pilotes légendaires</a></li>
+      <li><a href="#ecuries"><span class="n">04</span> Dynasties d'écuries</a></li>
+      <li><a href="#saisons"><span class="n">05</span> Saisons de légende</a></li>
+      <li><a href="#qualification"><span class="n">06</span> L'avantage de la pole</a></li>
+      <li><a href="#strategie"><span class="n">07</span> Stratégie en piste</a></li>
+      <li><a href="#fiabilite"><span class="n">08</span> Fiabilité et abandons</a></li>
+      <li><a href="#conclusion"><span class="n">09</span> Conclusion</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    {{ chapters }}
+  </main>
+</div>
+
+<footer>
+  <p>Blog réalisé dans le cadre d'un cours de data visualisation &middot; Source des données :
+  <a href="https://github.com/toUpperCase78/formula1-datasets" target="_blank" rel="noopener">Ergast F1 dataset</a> (1950-2024).</p>
+  <p>Graphiques produits avec Python (pandas, matplotlib, seaborn, Plotly), conformément aux
+  principes de data visualisation présentés en cours.</p>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

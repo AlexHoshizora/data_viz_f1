@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'histoire de la Formule 1 en données (1950-2024)</title>
+<meta name="description" content="Un blog de data visualisation racontant 74 ans d'histoire de la Formule 1 à travers les pilotes, les écuries, les circuits et les statistiques de course.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header class="hero">
+  <svg class="track-svg" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <path class="route" d="M -50,420 C 150,120 350,620 550,320 S 900,80 1250,420" />
+    <circle class="pace-car" r="6"></circle>
+  </svg>
+  <div class="eyebrow-years">1950 — 2024</div>
+  <div class="kicker">Data storytelling &middot; Formule 1</div>
+  <h1>74 ans de Formule 1, racontés par les données</h1>
+  <p class="lede">
+    Des 7 courses de 1950 aux 24 Grands Prix de 2024 : une exploration visuelle de l'histoire
+    du championnat du monde, de ses pilotes, de ses écuries et de ses circuits.
+  </p>
+  <p class="scroll-hint">Faites défiler pour commencer<span class="chevron"><br>&darr;</span></p>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-title">Sommaire</div>
+    <ol>
+      <li><a href="#origines"><span class="n">01</span> Naissance du championnat</a></li>
+      <li><a href="#geographie"><span class="n">02</span> Géographie des circuits</a></li>
+      <li><a href="#pilotes"><span class="n">03</span> Pilotes légendaires</a></li>
+      <li><a href="#ecuries"><span class="n">04</span> Dynasties d'écuries</a></li>
+      <li><a href="#saisons"><span class="n">05</span> Saisons de légende</a></li>
+      <li><a href="#qualification"><span class="n">06</span> L'avantage de la pole</a></li>
+      <li><a href="#strategie"><span class="n">07</span> Stratégie en piste</a></li>
+      <li><a href="#fiabilite"><span class="n">08</span> Fiabilité et abandons</a></li>
+      <li><a href="#conclusion"><span class="n">09</span> Conclusion</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    
+    <section class="chapter" id="origines">
+      <div class="ghost-num">01</div>
+      <div class="chapter-num">Chapitre 1</div>
+      <h2>1950-2024 : la F1 est passée de 7 à 24 courses par an</h2>
+      <p class="standfirst">En 74 saisons, le championnat du monde de Formule 1 a changé d'échelle : plus de courses, plus de pays, plus de continents. Ce premier chapitre pose le décor de l'histoire que raconte ce blog.</p>
+    <div class="stat-grid"><div class="stat-card"><span class="num">75</span><span class="label">saisons disputées</span></div><div class="stat-card"><span class="num">1125</span><span class="label">Grands Prix courus</span></div><div class="stat-card"><span class="num">1950–2024</span><span class="label">période couverte</span></div><div class="stat-card"><span class="num">35</span><span class="label">pays ayant accueilli un GP</span></div></div>
+    <figure class="chart">
+      
+      <div class="chart-title">Le calendrier de la F1 a plus que triplé depuis 1950</div>
+      <div class="chart-sub">Nombre de Grands Prix disputés par saison (la crise pétrolière des années 1980, les faillites d'écuries des années 1990 et la pandémie de 2020 ont chacune interrompu momentanément l'expansion, avant une reprise rapide)</div>
+      <img src="assets/img/ch1_races_per_year.png" alt="Le calendrier de la F1 a plus que triplé depuis 1950">
+      <figcaption class="source">Source : Ergast F1 dataset (races.csv, circuits.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">La F1 a conquis deux fois plus de pays qu'en 1950</div>
+      <div class="chart-sub">Nombre de pays distincts ayant accueilli un Grand Prix, par décennie</div>
+      <img src="assets/img/ch1_countries_per_decade.png" alt="La F1 a conquis deux fois plus de pays qu'en 1950">
+      <figcaption class="source">Source : Ergast F1 dataset (races.csv, circuits.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Streamgraph</div>
+      <div class="chart-title">L'Europe reste le socle du calendrier, mais l'Asie et le Moyen-Orient ont pris le relais de la croissance</div>
+      <div class="chart-sub">Nombre de Grands Prix par continent et par décennie (streamgraph : l'épaisseur de chaque bande représente le volume de courses, sa ligne de base ondule pour limiter les distorsions visuelles)</div>
+      <img src="assets/img/ch1_streamgraph.png" alt="L'Europe reste le socle du calendrier, mais l'Asie et le Moyen-Orient ont pris le relais de la croissance">
+      <figcaption class="source">Source : Ergast F1 dataset (races.csv, circuits.csv), 1950-2024</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="geographie">
+      <div class="ghost-num">02</div>
+      <div class="chapter-num">Chapitre 2</div>
+      <h2>L'Italie, l'Allemagne et le Royaume-Uni restent les terres historiques de la F1</h2>
+      <p class="standfirst">Malgré sa mondialisation, le championnat reste ancré sur ses circuits historiques européens. Ce chapitre cartographie 74 ans de Grands Prix à travers le monde, et le rythme saisonnier de son calendrier.</p>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Monza, Monaco et Silverstone : les trois circuits les plus courus de l'histoire</div>
+      <div class="chart-sub">Taille et couleur des bulles = nombre de Grands Prix disputés sur chaque circuit (survolez pour le détail). À lire avec précaution : un circuit récent comme Miami ne peut mécaniquement pas rivaliser avec un circuit centenaire comme Monza</div>
+      <div class="plotly-embed"><div style="height:520px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.6.0.min.js" integrity="sha256-QaOVwtVY0T02VaHrr6pnoHLCwayMJp4O5n4YyaE3rJk=" crossorigin="anonymous"></script>                <div id="ch2-map" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ch2-map")) {                    Plotly.newPlot(                        "ch2-map",                        [{"hoverinfo":"text","lat":{"dtype":"f8","bdata":"dLUV+8vORkCDL0ymCt5FQJm7lpAPCkpA1edqK\u002fY3SUAAAAAAAMBGQDJ3LSEftDfA0ETY8PQqSUDD0ytlGcpHQDJ3LSEfnEdAfdCzWfWpSEApXI\u002fC9chEQPmgZ7Pqa0FAqFfKMsQxSkAVjErqBCxGQKK0N\u002fjC7ELADwu1pnlnM0C4HoXrUQg6QJOpglFJ\u002fTnA3gIJih8rRUBwzojS3lhBwIOG\u002fgkuFgZA9ihcj8LlQ0BVMCqpE6BFQAKaCBuebkdASZ2AJsJWP0DysFBrmnc4QNPe4AuTqfQ\u002fofgx5q6tSUBVMCqpE2BDQKfoSC7\u002fIT5A9GxWfa52QcBUUiegiaBIQET67evA+TbAylTBqKR+SUA2zTtO0XlEQEku\u002fyH9TkRAA3gLJCgGRkBI4XoUri9EQLUV+8vu4UBAXf5D+u2zRUDf4AuTqVpCQEMc6+I2KkVAZmZmZmauR0B90LNZ9aFMQDQRNjy9ukNAMLsnDwu9SkA0ETY8vXpHQF8HzhlRqkhAqFfKMsShNUAdyeU\u002fpN9GQBIUP8bcXUFAK\u002faX3ZOvQUCQoPgx5q5EQDBMpgpG9TlAPQrXo3B9OUB+HThnRFk8QPVKWYY4hkDAb\u002fCFyVS5QECTGARWDp1CQMnlP6TfDkJAhetRuB51QUDHuriNBhhHQOf7qfHSlURA9GxWfa4OQkB90LNZ9bFEQNbFbTSAT0lAXwfOGVFqSkCI9NvXgWNAQJqZmZmZ+UdAMnctIR9cQ0CTOgFNhD1KQA4tsp3v90BAw9MrZRmaR0CZu5aQD8pAQL99HThndDtAzczMzMw8RUBI4XoUrv9FQA=="},"lon":{"dtype":"f8","bdata":"OShhpu2PIkDmBdhHp64dQGjon+BiRfC\u002fUaVmD7TiF0BTliGOdWFSwG+BBMWPWUfACtejcD3KG0AdyeU\u002fpD8zQJ2AJsKGhy1A\u002fTBCeLQhIUC7RPXWwBYCQFpkO99PEWFAYAK37uYpEkAeFmpN824nQOXQItv5HmJA0m9fB87FWMA2qz5XW0FJQGuad5yiEzxAejarPlc7U8DChqdXyjpNwKwcWmQ7b1lAwhcmUwWPVcC05VyKqyoXQHNjesISTwlArkfhehROXkDaG3xhMk1LQJ7vp8ZL91lAlQ9B1ejV0D\u002fvIHam0MkiwMxdS8gHaVjAObTIdr5TYUDfFcH\u002fVnIPQMP1KFyPskXAECOERxsHFUBI4XoUrmc9QJCIKZFErwzAXkvIBz2rU8Ch1jTvOO1IQGq8dJMYjF3A7Q2+MJn6Q0BsBOJ1\u002fSIYwHQkl\u002f+QwlTA8WjjiLWYE0CFfNCzWTUrQEllijkIOtW\u002f9Wc\u002fUkSGB8Ak0csolpsdQG1zY3rCEvA\u002f6Nms+lyNQ0CrIXGPpU8IQKabxCCwml9Ai2zn+6ldYUBKRs7CnjYBQOzAOSNKD1TA7uvAOSO6SUDZX3ZPHmJTQB3J5T+k3ztAzczMzMwEXMBwzojS3kAhwEJg5dAiy1zAUI2XbhLHYEAldQKaCKdSwGIQWDm0WCHAUI2XbhLLXMACZVOu8O4AQFcE\u002f1vJThFAcHztmSUB9r9q3nGKjjBYwI7r3\u002fWZs8w\u002fZED2evdnIsDGbTSAt4AqQLbz\u002fdR4UV3AyeU\u002fpN9+LUAAAAAAAMAewJhMFYxKVlTAPnlYqDVNLEDKw0Ktab4mQA=="},"marker":{"color":{"dtype":"i1","bdata":"SkY7OSspKScmJSIiIh8bGBUUFBQTExISERAPDg0MCwsKCgkJCAgICAcHBgYFBQUFBAQEBAQDAwMDAwICAgICAgICAQEBAQEBAQEBAQE="},"colorbar":{"len":0.7,"thickness":14,"title":{"text":"GP courus"}},"colorscale":[[0.0,"#440154"],[0.1111111111111111,"#482878"],[0.2222222222222222,"#3e4989"],[0.3333333333333333,"#31688e"],[0.4444444444444444,"#26828e"],[0.5555555555555556,"#1f9e89"],[0.6666666666666666,"#35b779"],[0.7777777777777778,"#6ece58"],[0.8888888888888888,"#b5de2b"],[1.0,"#fde725"]],"line":{"color":"#1b1f26","width":0.5},"size":{"dtype":"i1","bdata":"SkY7OSspKScmJSIiIh8bGBUUFBQTExISERAPDg0MCwsKCgkJCAgICAcHBgYFBQUFBAQEBAQDAwMDAwICAgICAgICAQEBAQEBAQEBAQE="},"sizemin":3,"sizemode":"area","sizeref":0.12802768166089964},"mode":"markers","text":["Autodromo Nazionale di Monza (Monza)\u003cbr\u003e74 Grands Prix","Circuit de Monaco (Monte-Carlo)\u003cbr\u003e70 Grands Prix","Silverstone Circuit (Silverstone)\u003cbr\u003e59 Grands Prix","Circuit de Spa-Francorchamps (Spa)\u003cbr\u003e57 Grands Prix","Circuit Gilles Villeneuve (Montreal)\u003cbr\u003e43 Grands Prix","Aut\u00f3dromo Jos\u00e9 Carlos Pace (S\u00e3o Paulo)\u003cbr\u003e41 Grands Prix","N\u00fcrburgring (N\u00fcrburg)\u003cbr\u003e41 Grands Prix","Hungaroring (Budapest)\u003cbr\u003e39 Grands Prix","Red Bull Ring (Spielberg)\u003cbr\u003e38 Grands Prix","Hockenheimring (Hockenheim)\u003cbr\u003e37 Grands Prix","Circuit de Barcelona-Catalunya (Montmel\u00f3)\u003cbr\u003e34 Grands Prix","Suzuka Circuit (Suzuka)\u003cbr\u003e34 Grands Prix","Circuit Park Zandvoort (Zandvoort)\u003cbr\u003e34 Grands Prix","Autodromo Enzo e Dino Ferrari (Imola)\u003cbr\u003e31 Grands Prix","Albert Park Grand Prix Circuit (Melbourne)\u003cbr\u003e27 Grands Prix","Aut\u00f3dromo Hermanos Rodr\u00edguez (Mexico City)\u003cbr\u003e24 Grands Prix","Bahrain International Circuit (Sakhir)\u003cbr\u003e21 Grands Prix","Kyalami (Midrand)\u003cbr\u003e20 Grands Prix","Watkins Glen (New York State)\u003cbr\u003e20 Grands Prix","Aut\u00f3dromo Juan y Oscar G\u00e1lvez (Buenos Aires)\u003cbr\u003e20 Grands Prix","Sepang International Circuit (Kuala Lumpur)\u003cbr\u003e19 Grands Prix","Indianapolis Motor Speedway (Indianapolis)\u003cbr\u003e19 Grands Prix","Circuit Paul Ricard (Le Castellet)\u003cbr\u003e18 Grands Prix","Circuit de Nevers Magny-Cours (Magny Cours)\u003cbr\u003e18 Grands Prix","Shanghai International Circuit (Shanghai)\u003cbr\u003e17 Grands Prix","Yas Marina Circuit (Abu Dhabi)\u003cbr\u003e16 Grands Prix","Marina Bay Street Circuit (Marina Bay)\u003cbr\u003e15 Grands Prix","Brands Hatch (Kent)\u003cbr\u003e14 Grands Prix","Aut\u00f3dromo do Estoril (Estoril)\u003cbr\u003e13 Grands Prix","Circuit of the Americas (Austin)\u003cbr\u003e12 Grands Prix","Adelaide Street Circuit (Adelaide)\u003cbr\u003e11 Grands Prix","Reims-Gueux (Reims)\u003cbr\u003e11 Grands Prix","Aut\u00f3dromo Internacional Nelson Piquet (Rio de Janeiro)\u003cbr\u003e10 Grands Prix","Zolder (Heusden-Zolder)\u003cbr\u003e10 Grands Prix","Istanbul Park (Istanbul)\u003cbr\u003e9 Grands Prix","Jarama (Madrid)\u003cbr\u003e9 Grands Prix","Mosport International Raceway (Ontario)\u003cbr\u003e8 Grands Prix","Baku City Circuit (Baku)\u003cbr\u003e8 Grands Prix","Long Beach (California)\u003cbr\u003e8 Grands Prix","Sochi Autodrom (Sochi)\u003cbr\u003e8 Grands Prix","Circuito de Jerez (Jerez de la Frontera)\u003cbr\u003e7 Grands Prix","Detroit Street Circuit (Detroit)\u003cbr\u003e7 Grands Prix","Dijon-Prenois (Dijon)\u003cbr\u003e6 Grands Prix","Scandinavian Raceway (Anderstorp)\u003cbr\u003e6 Grands Prix","Valencia Street Circuit (Valencia)\u003cbr\u003e5 Grands Prix","Aintree (Liverpool)\u003cbr\u003e5 Grands Prix","Circuit Bremgarten (Bern)\u003cbr\u003e5 Grands Prix","Rouen-Les-Essarts (Rouen)\u003cbr\u003e5 Grands Prix","Jeddah Corniche Circuit (Jeddah)\u003cbr\u003e4 Grands Prix","Charade Circuit (Clermont-Ferrand)\u003cbr\u003e4 Grands Prix","Korean International Circuit (Yeongam County)\u003cbr\u003e4 Grands Prix","Fuji Speedway (Oyama)\u003cbr\u003e4 Grands Prix","Montju\u00efc (Barcelona)\u003cbr\u003e4 Grands Prix","Miami International Autodrome (Miami)\u003cbr\u003e3 Grands Prix","Losail International Circuit (Al Daayen)\u003cbr\u003e3 Grands Prix","Buddh International Circuit (Uttar Pradesh)\u003cbr\u003e3 Grands Prix","Prince George Circuit (Eastern Cape Province)\u003cbr\u003e3 Grands Prix","Phoenix street circuit (Phoenix)\u003cbr\u003e3 Grands Prix","Aut\u00f3dromo Internacional do Algarve (Portim\u00e3o)\u003cbr\u003e2 Grands Prix","Las Vegas Street Circuit (Nevada)\u003cbr\u003e2 Grands Prix","Okayama International Circuit (Okayama)\u003cbr\u003e2 Grands Prix","Circuit Mont-Tremblant (Quebec)\u003cbr\u003e2 Grands Prix","Circuito da Boavista (Oporto)\u003cbr\u003e2 Grands Prix","Las Vegas Strip Street Circuit (Las Vegas)\u003cbr\u003e2 Grands Prix","Circuit de Pedralbes (Barcelona)\u003cbr\u003e2 Grands Prix","Nivelles-Baulers (Brussels)\u003cbr\u003e2 Grands Prix","Donington Park (Castle Donington)\u003cbr\u003e1 Grands Prix","Fair Park (Dallas)\u003cbr\u003e1 Grands Prix","Le Mans (Le Mans)\u003cbr\u003e1 Grands Prix","Monsanto Park Circuit (Lisbon)\u003cbr\u003e1 Grands Prix","AVUS (Berlin)\u003cbr\u003e1 Grands Prix","Riverside International Raceway (California)\u003cbr\u003e1 Grands Prix","Zeltweg (Styria)\u003cbr\u003e1 Grands Prix","Ain Diab (Casablanca)\u003cbr\u003e1 Grands Prix","Sebring International Raceway (Florida)\u003cbr\u003e1 Grands Prix","Pescara Circuit (Pescara)\u003cbr\u003e1 Grands Prix","Autodromo Internazionale del Mugello (Mugello)\u003cbr\u003e1 Grands Prix"],"type":"scattergeo"}],                        {"template":{"layout":{"colorway":["#56B4E9","#E69F00","#009E73","#CC79A7","#0072B2","#D55E00","#F0E442","#999999"],"font":{"color":"#e8eaed","family":"Segoe UI, Arial, sans-serif","size":13},"hoverlabel":{"bgcolor":"#1b1f26","font":{"color":"#e8eaed"}},"legend":{"bgcolor":"rgba(0,0,0,0)"},"margin":{"b":50,"l":60,"r":30,"t":30},"paper_bgcolor":"#1b1f26","plot_bgcolor":"#1b1f26","xaxis":{"gridcolor":"#33383f","linecolor":"#33383f","zerolinecolor":"#33383f"},"yaxis":{"gridcolor":"#33383f","linecolor":"#33383f","zerolinecolor":"#33383f"}}},"geo":{"projection":{"type":"natural earth"},"showland":true,"landcolor":"#262b33","showocean":true,"oceancolor":"#1b1f26","showcountries":true,"countrycolor":"#33383f","showcoastlines":false,"showframe":false,"bgcolor":"#1b1f26"},"margin":{"l":0,"r":0,"t":10,"b":0},"height":520},                        {"displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+      <figcaption class="source">Source : Ergast F1 dataset (races.csv, circuits.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">12 pays concentrent la majorité de l'histoire de la F1</div>
+      <div class="chart-sub">Nombre de Grands Prix accueillis par pays, total 1950-2024</div>
+      <img src="assets/img/ch2_top_countries.png" alt="12 pays concentrent la majorité de l'histoire de la F1">
+      <figcaption class="source">Source : Ergast F1 dataset (races.csv, circuits.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Rose chart</div>
+      <div class="chart-title">La saison de F1 grimpe en puissance au printemps et culmine en juillet</div>
+      <div class="chart-sub">Nombre de Grands Prix disputés par mois du calendrier, cumulé sur 1950-2024 (orientation polaire adaptée à une donnée cyclique : la coupure hivernale correspond à la trêve traditionnelle entre deux saisons)</div>
+      <img src="assets/img/ch2_month_rose.png" alt="La saison de F1 grimpe en puissance au printemps et culmine en juillet">
+      <figcaption class="source">Source : Ergast F1 dataset (races.csv, circuits.csv), 1950-2024</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="pilotes">
+      <div class="ghost-num">03</div>
+      <div class="chapter-num">Chapitre 3</div>
+      <h2>Hamilton et Schumacher se partagent le sommet de l'histoire de la F1</h2>
+      <p class="standfirst">Sur 861 pilotes ayant disputé au moins un Grand Prix depuis 1950, seuls 115 ont goûté à la victoire. Ce chapitre dresse le portrait statistique des plus grands champions du sport.</p>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Le top 15 des vainqueurs tient en deux générations : Prost/Senna, puis Schumacher/Hamilton</div>
+      <div class="chart-sub">Nombre total de victoires en Grand Prix, 1950-2024</div>
+      <img src="assets/img/ch3_top_wins.png" alt="Le top 15 des vainqueurs tient en deux générations : Prost/Senna, puis Schumacher/Hamilton">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv, qualifying.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Hamilton et Verstappen : deux trajectoires de domination très différentes</div>
+      <div class="chart-sub">Victoires cumulées par année de carrière pour les 5 plus grands vainqueurs (courbe rouge = pilote du panneau, gris = les 4 autres pour comparaison, afin d'éviter l'effet spaghetti)</div>
+      <img src="assets/img/ch3_small_multiples.png" alt="Hamilton et Verstappen : deux trajectoires de domination très différentes">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv, qualifying.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Bubble chart</div>
+      <div class="chart-title">Hamilton domine sur les deux tableaux, pole position et victoire</div>
+      <div class="chart-sub">Top 10 des vainqueurs de l'histoire. Taille des bulles = nombre de courses disputées en carrière ; contour pointillé = pilote ayant débuté avant 1994, pour qui les poles antérieures à cette date ne sont pas recensées dans le jeu de données</div>
+      <img src="assets/img/ch3_poles_vs_wins.png" alt="Hamilton domine sur les deux tableaux, pole position et victoire">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv, qualifying.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Beeswarm</div>
+      <div class="chart-title">Gagner en F1 est rarissime : la moitié des vainqueurs n'ont gagné qu'une ou deux fois</div>
+      <div class="chart-sub">Chaque point est un pilote vainqueur d'au moins un Grand Prix, positionné selon son total de victoires en carrière (échelle logarithmique, sans quoi les 105 victoires d'Hamilton écraseraient tous les autres points)</div>
+      <img src="assets/img/ch3_wins_beeswarm.png" alt="Gagner en F1 est rarissime : la moitié des vainqueurs n'ont gagné qu'une ou deux fois">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv, qualifying.csv), 1950-2024</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="ecuries">
+      <div class="ghost-num">04</div>
+      <div class="chapter-num">Chapitre 4</div>
+      <h2>Six écuries se sont partagé 60 des 67 titres constructeurs depuis 1958</h2>
+      <p class="standfirst">Derrière les pilotes, ce sont des écuries qui bâtissent des dynasties : des périodes de domination technique qui durent parfois une décennie entière. Ce chapitre retrace ces règnes — 16 titres pour Ferrari à elle seule, répartis sur six décennies différentes.</p>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Ferrari, Williams, McLaren, puis Red Bull et Mercedes : quatre ères bien distinctes</div>
+      <div class="chart-sub">Écurie championne du monde des constructeurs, année par année (1958-2024)</div>
+      <img src="assets/img/ch4_timeline.png" alt="Ferrari, Williams, McLaren, puis Red Bull et Mercedes : quatre ères bien distinctes">
+      <figcaption class="source">Source : Ergast F1 dataset (constructor_standings.csv, constructors.csv), 1958-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Ferrari est la seule écurie titrée sur six décennies différentes</div>
+      <div class="chart-sub">Nombre de titres constructeurs par décennie et par écurie</div>
+      <img src="assets/img/ch4_heatmap.png" alt="Ferrari est la seule écurie titrée sur six décennies différentes">
+      <figcaption class="source">Source : Ergast F1 dataset (constructor_standings.csv, constructors.csv), 1958-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Bump chart</div>
+      <div class="chart-title">Ferrari n'a jamais quitté le top 3 des écuries, décennie après décennie</div>
+      <div class="chart-sub">Rang de chaque écurie au classement constructeurs cumulé de la décennie (rang 1 = la meilleure écurie de la décennie ; lignes interrompues = écurie absente ou hors du top 20)</div>
+      <img src="assets/img/ch4_bump.png" alt="Ferrari n'a jamais quitté le top 3 des écuries, décennie après décennie">
+      <figcaption class="source">Source : Ergast F1 dataset (constructor_standings.csv, constructors.csv), 1958-2024</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="saisons">
+      <div class="ghost-num">05</div>
+      <div class="chapter-num">Chapitre 5</div>
+      <h2>2023 : la saison la plus dominée de l'histoire, 1984 : la plus disputée</h2>
+      <p class="standfirst">Un même nombre de points peut raconter deux histoires opposées : un écrasement sans appel, ou un duel qui se joue à un demi-point près. En normalisant l'écart au 2e par le total de points du champion (les barèmes ayant beaucoup changé depuis 1950), on peut comparer équitablement toutes les saisons entre elles.</p>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Verstappen (2023) a dominé deux fois plus largement que Fangio ou Schumacher en leur temps</div>
+      <div class="chart-sub">Écart de points entre le 1er et le 2e du championnat pilotes en fin de saison, exprimé en % des points du champion. À l'inverse, Niki Lauda n'a devancé Alain Prost que de 0,5 point en 1984 — la saison la plus indécise de l'histoire</div>
+      <img src="assets/img/ch5_dominance_vs_suspense.png" alt="Verstappen (2023) a dominé deux fois plus largement que Fangio ou Schumacher en leur temps">
+      <figcaption class="source">Source : Ergast F1 dataset (driver_standings.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Race chart</div>
+      <div class="chart-title">16 courses, un seul demi-point d'écart : le duel Lauda-Prost de 1984 en détail</div>
+      <div class="chart-sub">Points cumulés manche par manche (zone colorée = qui est en tête à cet instant de la saison). Prost a mené pendant onze des seize courses avant que Lauda ne renverse la situation lors des cinq dernières manches</div>
+      <img src="assets/img/ch5_1984_duel.png" alt="16 courses, un seul demi-point d'écart : le duel Lauda-Prost de 1984 en détail">
+      <figcaption class="source">Source : Ergast F1 dataset (driver_standings.csv), 1950-2024</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="qualification">
+      <div class="ghost-num">06</div>
+      <div class="chapter-num">Chapitre 6</div>
+      <h2>Partir en pole donne 42% de chances de gagner ; partir au fond de la grille, quasiment 0%</h2>
+      <p class="standfirst">La grille de départ n'est pas une simple formalité : elle conditionne fortement l'issue de la course, et de plus en plus au fil du temps. Ce chapitre quantifie précisément cet avantage.</p>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Une pole position se transforme en victoire ou podium plus d'une fois sur deux</div>
+      <div class="chart-sub">Probabilité du résultat final selon la position sur la grille de départ, en % par ligne (sur 100 courses parties en pole, 42 se terminent par une victoire ; au-delà de la 20e place, aucune ne s'est jamais transformée en victoire)</div>
+      <img src="assets/img/ch6_conversion_heatmap.png" alt="Une pole position se transforme en victoire ou podium plus d'une fois sur deux">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">L'avantage de la pole position n'a cessé de croître depuis les années 1980</div>
+      <div class="chart-sub">Part des poles position transformées en victoire, par décennie</div>
+      <img src="assets/img/ch6_pole_win_rate.png" alt="L'avantage de la pole position n'a cessé de croître depuis les années 1980">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Raincloud plot</div>
+      <div class="chart-title">Même depuis la pole, aucune course n'est jamais totalement écrite d'avance</div>
+      <div class="chart-sub">Distribution complète des positions d'arrivée pour cinq positions de départ repères (silhouette = densité, boîte = médiane et quartiles)</div>
+      <img src="assets/img/ch6_raincloud.png" alt="Même depuis la pole, aucune course n'est jamais totalement écrite d'avance">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv), 1950-2024</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="strategie">
+      <div class="ghost-num">07</div>
+      <div class="chapter-num">Chapitre 7</div>
+      <h2>Un arrêt aux stands dure environ 23 secondes, un chiffre étonnamment stable depuis 2011</h2>
+      <p class="standfirst">Les arrêts aux stands ne sont enregistrés dans ce jeu de données qu'à partir de 2011. Ce chapitre explore leur durée, leur variabilité, et la course à l'armement discrète que se livrent les écuries derrière ce chiffre stable.</p>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Pas de tendance nette : les arrêts standards oscillent entre 22 et 25 secondes</div>
+      <div class="chart-sub">Durée médiane d'un arrêt aux stands, par année (la médiane est préférée à la moyenne : quelques arrêts exceptionnels de plusieurs minutes fausseraient cette dernière)</div>
+      <img src="assets/img/ch7_median_by_year.png" alt="Pas de tendance nette : les arrêts standards oscillent entre 22 et 25 secondes">
+      <figcaption class="source">Source : Ergast F1 dataset (pit_stops.csv), 2011-2024 (données non disponibles avant 2011)</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">La dispersion des temps d'arrêt s'est resserrée : la routine s'est standardisée</div>
+      <div class="chart-sub">Distribution des durées d'arrêt par année (arrêts de plus de 60s exclus, soit 517 arrêts sur 11371, correspondant à des incidents ou pénalités)</div>
+      <img src="assets/img/ch7_violin_by_year.png" alt="La dispersion des temps d'arrêt s'est resserrée : la routine s'est standardisée">
+      <figcaption class="source">Source : Ergast F1 dataset (pit_stops.csv), 2011-2024 (données non disponibles avant 2011)</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Scatter annoté</div>
+      <div class="chart-title">Red Bull et Mercedes se disputent le titre officieux de l'écurie la plus rapide au stand</div>
+      <div class="chart-sub">Écurie ayant réalisé la médiane d'arrêts la plus rapide chaque saison (arrêts de plus de 35s exclus pour ne garder que les arrêts "normaux")</div>
+      <img src="assets/img/ch7_fastest_crew.png" alt="Red Bull et Mercedes se disputent le titre officieux de l'écurie la plus rapide au stand">
+      <figcaption class="source">Source : Ergast F1 dataset (pit_stops.csv), 2011-2024 (données non disponibles avant 2011)</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="fiabilite">
+      <div class="ghost-num">08</div>
+      <div class="chapter-num">Chapitre 8</div>
+      <h2>En 2020, une F1 a près de 6 fois moins de risques de tomber en panne qu'en 1990</h2>
+      <p class="standfirst">Course après course, la fiabilité mécanique s'est imposée comme un enjeu de championnat à part entière. Ce chapitre retrace l'évolution des abandons et de leurs causes, et ce qu'elle révèle des défis techniques de chaque époque.</p>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Le taux de classement a progressé de 44% à 86% depuis les années 1980</div>
+      <div class="chart-sub">Part des voitures ayant pris le départ et classées à l'arrivée, par décennie (le creux des années 1980 correspond à l'ère des moteurs turbocompressés, puissants mais peu fiables)</div>
+      <img src="assets/img/ch8_finish_rate.png" alt="Le taux de classement a progressé de 44% à 86% depuis les années 1980">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv, status.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      
+      <div class="chart-title">Les pannes moteur et mécaniques se sont effondrées ; les accidents, eux, ont peu bougé</div>
+      <div class="chart-sub">Composition des issues de course (départs), par décennie</div>
+      <img src="assets/img/ch8_composition.png" alt="Les pannes moteur et mécaniques se sont effondrées ; les accidents, eux, ont peu bougé">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv, status.csv), 1950-2024</figcaption>
+    </figure>
+    
+    <figure class="chart">
+      <div class="chart-tag">Waffle chart</div>
+      <div class="chart-title">44 voitures sur 100 terminaient la course en 1980 ; elles sont 86 aujourd'hui</div>
+      <div class="chart-sub">Chaque carré représente 1% des voitures ayant pris le départ, colorées si classées à l'arrivée</div>
+      <img src="assets/img/ch8_waffle.png" alt="44 voitures sur 100 terminaient la course en 1980 ; elles sont 86 aujourd'hui">
+      <figcaption class="source">Source : Ergast F1 dataset (results.csv, status.csv), 1950-2024</figcaption>
+    </figure>
+    </section>
+    <section class="chapter" id="conclusion">
+      <div class="ghost-num">09</div>
+      <div class="chapter-num">Chapitre 9</div>
+      <h2>74 ans d'histoire en huit chapitres : ce que racontent vraiment les chiffres</h2>
+      <p class="standfirst"></p>
+    <div class="stat-grid"><div class="stat-card"><span class="num">1125</span><span class="label">Grands Prix courus depuis 1950</span></div><div class="stat-card"><span class="num">861</span><span class="label">pilotes engagés</span></div><div class="stat-card"><span class="num">35</span><span class="label">pays visités par le championnat</span></div><div class="stat-card"><span class="num">105</span><span class="label">victoires pour le recordman Lewis Hamilton</span></div></div><p>Au terme de ce parcours dans les données de la Formule 1, quelques fils conducteurs se dégagent. La F1 s'est <strong>mondialisée</strong> (chapitres 1 et 2) sans jamais renier ses racines européennes. Elle a produit des <strong>dynasties</strong> (chapitres 3 et 4) dont l'ampleur varie énormément selon les époques, mais dont la récurrence — Ferrari en tête — traverse les décennies. Le <strong>suspense</strong> d'un championnat (chapitre 5) ne dépend pas de l'époque considérée : on trouve des saisons écrasées et des saisons ultra-disputées à tout moment de l'histoire.</p><p>Sur la piste, la <strong>qualification</strong> (chapitre 6) pèse de plus en plus lourd dans le résultat final, et la <strong>fiabilité</strong> mécanique (chapitre 8) s'est spectaculairement améliorée, déplaçant le risque principal de la mécanique vers le pilotage et les accidents. Même les <strong>arrêts aux stands</strong> (chapitre 7) reflètent cette quête de régularité plus que de vitesse pure.</p>
+    <figure class="chart">
+      <div class="chart-tag">Radar de synthèse</div>
+      <div class="chart-title">Chaque ère de la F1 a sa propre signature statistique</div>
+      <div class="chart-sub">Cinq indicateurs normalisés (0 = décennie la plus faible, 100 = décennie la plus forte), comparés sur quatre décennies représentatives : les années 2020 combinent fiabilité et domination record avec la plus faible diversité de vainqueurs, quand les années 1980, en miroir, étaient l'époque la plus imprévisible de l'histoire du championnat</div>
+      <img src="assets/img/ch9_era_radar.png" alt="Chaque ère de la F1 a sa propre signature statistique">
+      <figcaption class="source">Source : Ergast F1 dataset (agrégation de tous les chapitres précédents), 1950-2024</figcaption>
+    </figure>
+    <div class="insight"><strong>Limites des données :</strong> ce blog s'appuie sur le jeu de données public Ergast (1950-2024). Certaines séries sont incomplètes par construction — les temps de qualification ne remontent qu'à 1994, les arrêts aux stands qu'à 2011 — et ces limites ont été signalées explicitement à chaque fois qu'elles affectaient une comparaison.</div></section>
+  </main>
+</div>
+
+<footer>
+  <p>Blog réalisé dans le cadre d'un cours de data visualisation &middot; Source des données :
+  <a href="https://github.com/toUpperCase78/formula1-datasets" target="_blank" rel="noopener">Ergast F1 dataset</a> (1950-2024).</p>
+  <p>Graphiques produits avec Python (pandas, matplotlib, seaborn, Plotly), conformément aux
+  principes de data visualisation présentés en cours.</p>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
